@@ -1,5 +1,23 @@
 baseURL = "http://localhost:1313/"
 languageCode = "ko-KR"
 defaultContentLanguage = "ko"
-title = "블로그"
+title = "게으른 노땅의 개발노트"
 mainSections = ["posts"]
+
+[taxonomies]
+category = "categories"
+
+[[menus.main]]
+name = "42경산"
+pageRef = "/categories/42gyeongsan"
+weight = 10
+
+[[menus.main]]
+name = "리눅스"
+pageRef = "/categories/linux"
+weight = 20
+
+[[menus.main]]
+name = "개인 프로젝트"
+pageRef = "/categories/personal-projects"
+weight = 30
