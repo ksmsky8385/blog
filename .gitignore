@@ -1,6 +1,7 @@
 /.agents/
 /.aws/
 /.codex/
+/content/**/.obsidian
 /.hugo_build.lock
 /public/
 /resources/_gen/

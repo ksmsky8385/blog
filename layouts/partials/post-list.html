@@ -1,0 +1,12 @@
+{{ with . }}
+  <ul class="post-list">
+    {{ range . }}
+      <li class="post-row">
+        <a class="post-title" href="{{ .RelPermalink }}">{{ .Title }}</a>
+        {{ if .IsPage }}{{ partial "post-meta.html" . }}{{ end }}
+      </li>
+    {{ end }}
+  </ul>
+{{ else }}
+  <p class="empty-state">아직 발행된 글이 없습니다.</p>
+{{ end }}

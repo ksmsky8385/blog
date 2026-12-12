@@ -4,6 +4,11 @@ defaultContentLanguage = "ko"
 title = "게으른 노땅의 개발노트"
 mainSections = ["posts"]
 
+[params.profile]
+username = "ksmsky8385"
+github = "https://github.com/ksmsky8385"
+email = "ksmsky8385@naver.com"
+
 [taxonomies]
 category = "categories"
 

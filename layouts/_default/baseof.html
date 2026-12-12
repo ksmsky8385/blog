@@ -7,16 +7,42 @@
   <link rel="stylesheet" href="{{ "style.css" | relURL }}">
 </head>
 <body>
-  <header>
-    <a href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a>
-    <nav aria-label="카테고리">
-      <ul>
-        {{ range site.Menus.main }}
-          <li><a href="{{ .URL }}">{{ .Name }}</a></li>
-        {{ end }}
-      </ul>
-    </nav>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="site-name" href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a>
+      <nav aria-label="카테고리">
+        <ul class="site-nav">
+          {{ range site.Menus.main }}
+            <li><a href="{{ .URL }}"{{ if $.IsMenuCurrent "main" . }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
+          {{ end }}
+        </ul>
+      </nav>
+    </div>
   </header>
-  <main>{{ block "main" . }}{{ end }}</main>
+  <div class="shell site-layout">
+    {{ with site.Params.profile }}
+      <aside class="profile" aria-label="작성자 프로필">
+        <img class="portrait" src="{{ "images/profile.jpg" | relURL }}" width="1306" height="1301" alt="블로그 작성자의 흑백 프로필 사진">
+        <div class="profile-details">
+          <p class="profile-name">{{ .username }}</p>
+          <ul class="profile-links">
+            <li>
+              <a href="{{ .github }}">
+                <span>GitHub</span>
+                <span>{{ strings.TrimPrefix "https://" .github }}</span>
+              </a>
+            </li>
+            <li>
+              <a href="mailto:{{ .email }}">
+                <span>이메일</span>
+                <span>{{ .email }}</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </aside>
+    {{ end }}
+    <main>{{ block "main" . }}{{ end }}</main>
+  </div>
 </body>
 </html>

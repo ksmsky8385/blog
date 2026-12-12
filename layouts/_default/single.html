@@ -1,13 +1,9 @@
 {{ define "main" }}
-  <article>
-    <h1>{{ .Title }}</h1>
-    {{ with .GetTerms "categories" }}
-      <ul aria-label="이 글의 카테고리">
-        {{ range . }}
-          <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
-        {{ end }}
-      </ul>
-    {{ end }}
-    {{ .Content }}
+  <article class="article">
+    <header class="page-heading">
+      {{ partial "post-meta.html" . }}
+      <h1>{{ .Title }}</h1>
+    </header>
+    <div class="prose">{{ .Content }}</div>
   </article>
 {{ end }}
