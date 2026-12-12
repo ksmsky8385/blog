@@ -1,0 +1,18 @@
+body {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem;
+  font-family: system-ui, sans-serif;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+header {
+  border-bottom: 1px solid;
+  padding-bottom: 0.75rem;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}

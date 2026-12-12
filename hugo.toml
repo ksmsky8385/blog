@@ -1,0 +1,5 @@
+baseURL = "http://localhost:1313/"
+languageCode = "ko-KR"
+defaultContentLanguage = "ko"
+title = "블로그"
+mainSections = ["posts"]

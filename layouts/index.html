@@ -1,0 +1,12 @@
+{{ define "main" }}
+  <h1>글 목록</h1>
+  {{ with where site.RegularPages "Section" "in" site.MainSections }}
+    <ul>
+      {{ range . }}
+        <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+      {{ end }}
+    </ul>
+  {{ else }}
+    <p>아직 발행된 글이 없습니다.</p>
+  {{ end }}
+{{ end }}
