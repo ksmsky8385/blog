@@ -1,0 +1,17 @@
+{{ $post := .post }}
+{{ $category := .category }}
+<nav class="post-nav" aria-label="{{ $category.Title }} 대단원별 글">
+  <a class="post-nav-home" href="{{ $category.RelPermalink }}">{{ $category.Title }} <span>전체 보기 →</span></a>
+  {{ range partial "chapter-groups.html" $category }}
+    {{ $current := in .posts $post }}
+    <details data-chapter="{{ $category.Data.Term }}/{{ .title | anchorize }}"{{ if $current }} class="current-chapter" open{{ end }}>
+      <summary>{{ .title }} <small>{{ len .posts }}</small></summary>
+      {{ range .posts }}
+        <a href="{{ .RelPermalink }}"{{ if eq .RelPermalink $post.RelPermalink }} aria-current="page"{{ end }}>{{ .Title }}</a>
+      {{ else }}
+        <p>아직 글이 없습니다.</p>
+      {{ end }}
+    </details>
+  {{ end }}
+</nav>
+<script src="{{ "post-nav.js" | relURL }}" defer></script>

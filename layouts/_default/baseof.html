@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ if not .IsHome }}{{ .Title }} | {{ end }}{{ site.Title }}</title>
+  <link rel="icon" type="image/svg+xml" href="{{ "images/icons/favicon.svg" | relURL }}">
   <link rel="stylesheet" href="{{ "style.css" | relURL }}">
 </head>
 <body>
@@ -20,27 +21,32 @@
     </div>
   </header>
   <div class="shell site-layout">
-    {{ with site.Params.profile }}
-      <aside class="profile" aria-label="작성자 프로필">
-        <img class="portrait" src="{{ "images/profile.jpg" | relURL }}" width="1306" height="1301" alt="블로그 작성자의 흑백 프로필 사진">
-        <div class="profile-details">
-          <p class="profile-name">{{ .username }}</p>
-          <ul class="profile-links">
-            <li>
-              <a href="{{ .github }}">
-                <span>GitHub</span>
-                <span>{{ strings.TrimPrefix "https://" .github }}</span>
-              </a>
-            </li>
-            <li>
-              <a href="mailto:{{ .email }}">
-                <span>이메일</span>
-                <span>{{ .email }}</span>
-              </a>
-            </li>
-          </ul>
-        </div>
-      </aside>
+    {{ $terms := .GetTerms "categories" }}
+    {{ if and .IsPage (eq .Section "posts") $terms }}
+      {{ partial "post-nav.html" (dict "post" . "category" (index $terms 0)) }}
+    {{ else }}
+      {{ with site.Params.profile }}
+        <aside class="profile" aria-label="작성자 프로필">
+          <img class="portrait" src="{{ "images/profile.jpg" | relURL }}" width="1306" height="1301" alt="블로그 작성자의 흑백 프로필 사진">
+          <div class="profile-details">
+            <p class="profile-name">{{ .username }}</p>
+            <ul class="profile-links">
+              <li>
+                <a href="{{ .github }}">
+                  <span><img src="{{ "images/icons/github.svg" | relURL }}" width="16" height="16" alt=""> GitHub</span>
+                  <span>{{ strings.TrimPrefix "https://" .github }}</span>
+                </a>
+              </li>
+              <li>
+                <a href="mailto:{{ .email }}">
+                  <span><img src="{{ "images/icons/email.svg" | relURL }}" width="16" height="16" alt=""> Email</span>
+                  <span>{{ .email }}</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </aside>
+      {{ end }}
     {{ end }}
     <main>{{ block "main" . }}{{ end }}</main>
   </div>

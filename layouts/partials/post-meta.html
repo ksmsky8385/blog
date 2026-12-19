@@ -2,7 +2,7 @@
 {{ if or $terms (not .Date.IsZero) }}
   <div class="post-meta">
     {{ range $terms }}
-      <a class="category-link" href="{{ .RelPermalink }}">{{ .Title }}</a>
+      <a class="category-link" href="{{ .RelPermalink }}{{ if in .Params.chapters $.Params.chapter }}#{{ $.Params.chapter | anchorize }}{{ end }}">{{ .Title }}{{ with $.Params.chapter }} · {{ . }}{{ end }}</a>
     {{ end }}
     {{ if not .Date.IsZero }}
       <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time>

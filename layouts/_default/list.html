@@ -1,7 +1,11 @@
 {{ define "main" }}
-  <div class="page-heading">
-    <h1>{{ .Title }}</h1>
-    {{ .Content }}
-  </div>
-  {{ partial "post-list.html" .Pages }}
+  {{ if and (eq .Kind "term") .Params.chapters }}
+    {{ partial "chapters.html" (dict "category" . "overview" false) }}
+  {{ else }}
+    <div class="page-heading">
+      <h1>{{ .Title }}</h1>
+      {{ .Content }}
+    </div>
+    {{ partial "post-list.html" .Pages }}
+  {{ end }}
 {{ end }}

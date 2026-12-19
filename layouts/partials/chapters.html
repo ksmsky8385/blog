@@ -1,0 +1,35 @@
+{{ $category := .category }}
+{{ $groups := partial "chapter-groups.html" $category }}
+{{ $posts := $category.RegularPages.ByDate.Reverse }}
+
+{{ if not .overview }}
+  {{ $moc := site.GetPage (printf "/moc/%s" $category.Data.Term) }}
+  <h1 class="category-title">{{ $category.Title }}</h1>
+  <a class="guide" href="{{ $moc.RelPermalink }}">
+    {{ partial "mojito.html" . }}
+    <strong>{{ $moc.Title }} <span aria-hidden="true">→</span></strong>
+    {{ $category.Content }}
+  </a>
+  <script defer src="{{ "chapters.js" | relURL }}"></script>
+{{ end }}
+
+<div class="chapters">
+  {{ if not .overview }}
+    <nav class="chapter-nav" aria-label="대단원">
+      <a hidden href="#all">전체 <small>{{ len $posts }}</small></a>
+      {{ range $groups }}
+        <a href="#{{ .title | anchorize }}">{{ .title }} <small>{{ len .posts }}</small></a>
+      {{ end }}
+    </nav>
+    <section id="all" hidden>{{ partial "post-list.html" $posts }}</section>
+  {{ end }}
+  {{ range $i, $group := $groups }}
+    {{ $chapter := $group.title }}
+    <section id="{{ $chapter | anchorize }}">
+      <h2><a href="{{ $category.RelPermalink }}#{{ $chapter | anchorize }}">
+        <small>{{ printf "%02d" (add 1 $i) }}</small> {{ $chapter }} →
+      </a></h2>
+      {{ partial "post-list.html" $group.posts }}
+    </section>
+  {{ end }}
+</div>

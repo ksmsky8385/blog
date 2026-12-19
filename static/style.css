@@ -15,6 +15,8 @@
 body {
   margin: 0;
   color: var(--ink);
+  min-height: 100vh;
+  isolation: isolate;
   background: var(--paper);
   font-family: system-ui, "Noto Sans KR", sans-serif;
   line-height: 1.65;
@@ -132,6 +134,9 @@ h3 {
 }
 
 .profile-links span:first-child {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
   color: var(--muted);
   font-size: 0.75rem;
   font-weight: 650;
@@ -264,6 +269,12 @@ h3 {
   height: auto;
 }
 
+.prose img[src$="/la-piscine/la-piscine-profile.png"] {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 .prose pre {
   overflow-x: auto;
   padding: 1rem;
@@ -298,4 +309,327 @@ h3 {
   .profile-name {
     margin-top: 0;
   }
+}
+
+.category-title {
+  font-size: 1.15rem;
+  margin: 0 0 1rem;
+}
+
+.guide {
+  display: block;
+  padding: clamp(1.25rem, 3vw, 2rem) clamp(1.4rem, 4vw, 2.6rem);
+  border-radius: 1.25rem;
+  color: white;
+  background-image: radial-gradient(ellipse at top right, #49785d, transparent 70%);
+  background-color: #183d32;
+  text-decoration: none;
+  word-break: keep-all;
+}
+
+.guide strong {
+  display: flex;
+  justify-content: space-between;
+  gap: .5rem;
+  font-size: clamp(1.5rem, 4vw, 2.45rem);
+  line-height: 1.25;
+  letter-spacing: -.04em;
+}
+
+.guide:hover span {
+  transform: translateX(.25rem);
+}
+
+.guide p {
+  color: #e1ede6;
+  margin: .85rem 0 0;
+}
+
+.chapter-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  margin: 2rem 0 1rem;
+}
+
+.chapter-nav a:not([hidden]) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  padding: .65rem .85rem;
+  border-radius: 2rem;
+  font-size: .9rem;
+  font-weight: 650;
+  text-decoration: none;
+  background: var(--panel);
+}
+
+.chapter-nav a:hover {
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.chapter-nav a[aria-current] {
+  background: var(--accent);
+  color: white;
+}
+
+.chapters section {
+  scroll-margin-top: 10rem;
+}
+
+.chapter-nav:has([aria-current]) ~ section h2 {
+  display: none;
+}
+
+.chapters h2 {
+  margin: 2rem 0 .75rem;
+  font-size: 1.2rem;
+}
+
+.chapters h2 a,
+.back-link {
+  text-decoration: none;
+}
+
+.chapters h2 a:hover,
+.back-link:hover {
+  text-decoration: underline;
+}
+
+.chapters h2 small {
+  margin-right: .5rem;
+  color: var(--muted);
+  font-size: .8rem;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 1rem;
+}
+
+.chapters .empty-state {
+  padding: 2.5rem 1rem;
+  text-align: center;
+  border: 1px dashed #b8c6bb;
+  border-radius: 1rem;
+}
+
+@media (max-width: 46rem) {
+  .site-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .site-nav {
+    column-gap: 0;
+    margin-inline-start: -.4rem;
+  }
+
+  .site-nav a {
+    padding-inline: .4rem;
+    font-size: .82rem;
+  }
+
+  .chapter-nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .chapter-nav a:not([hidden]) {
+    padding-inline: .35rem;
+    font-size: .84rem;
+  }
+}
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  width: clamp(7rem, 15vw, 15rem);
+  aspect-ratio: 180 / 400;
+  background: url("images/sprig.svg") center / contain no-repeat;
+  opacity: .13;
+  pointer-events: none;
+}
+
+body::before {
+  left: -1rem;
+  bottom: 0;
+}
+
+body::after {
+  right: -1rem;
+  top: 0;
+  transform: rotate(180deg);
+}
+
+@media (max-width: 46rem) {
+  body::before,
+  body::after {
+    opacity: .075;
+  }
+}
+
+main {
+  container-type: inline-size;
+}
+
+.intro,
+.guide {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding-right: 11rem;
+}
+
+.mojito {
+  position: absolute;
+  z-index: -1;
+  bottom: -14%;
+  right: -3.5rem;
+  width: 14rem;
+  height: auto;
+  max-height: 112%;
+  object-fit: contain;
+  object-position: right bottom;
+  opacity: .32;
+  pointer-events: none;
+}
+
+.guide .mojito {
+  opacity: .23;
+}
+
+@container (max-width: 36rem) {
+  .intro,
+  .guide {
+    padding-right: 7rem;
+  }
+
+  .mojito {
+    width: 9rem;
+    right: -2rem;
+    bottom: -1rem;
+  }
+}
+
+@container (max-width: 27rem) {
+  .intro,
+  .guide {
+    padding-right: 1.25rem;
+  }
+
+  .mojito {
+    width: 7rem;
+    right: -1.75rem;
+  }
+
+  .intro p,
+  .guide p {
+    margin-right: 4.5rem;
+    min-height: 4.8rem;
+  }
+}
+
+.post-nav {
+  min-width: 0;
+  padding: .4rem 1rem .65rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: white;
+  font-size: .91rem;
+}
+
+.post-nav a {
+  text-decoration: none;
+}
+
+.post-nav-home,
+.post-nav summary {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  padding-block: .8rem;
+  font-weight: 700;
+}
+
+.post-nav-home {
+  justify-content: space-between;
+  font-size: 1rem;
+}
+
+.post-nav-home span,
+.post-nav small {
+  color: var(--muted);
+  font-size: .76rem;
+  font-weight: 500;
+}
+
+.post-nav details {
+  border-top: 1px solid var(--line);
+}
+
+.post-nav summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.post-nav summary::-webkit-details-marker {
+  display: none;
+}
+
+.post-nav summary::after {
+  content: "+";
+  margin-left: auto;
+  color: var(--accent);
+  font: 1.15rem/1 system-ui;
+}
+
+.post-nav [open] summary::after {
+  content: "−";
+}
+
+.post-nav summary:focus-visible {
+  outline: 2px solid var(--accent);
+}
+
+.post-nav .current-chapter summary,
+.post-nav summary:hover {
+  color: var(--accent);
+}
+
+.post-nav details a,
+.post-nav details p {
+  display: block;
+  margin: 0 0 .45rem;
+  padding: .5rem .7rem;
+  color: var(--muted);
+  font-size: .85rem;
+  border-radius: .45rem;
+}
+
+.post-nav details a:hover,
+.post-nav-home:hover {
+  text-decoration: underline;
+}
+
+.post-nav details a[aria-current] {
+  background: var(--panel);
+  color: var(--accent);
+  box-shadow: inset 3px 0 var(--accent);
+  font-weight: 700;
+}
+
+@media (min-width: 46.01rem) {
+  .post-nav {
+    position: sticky;
+    top: 1rem;
+    max-height: calc(100vh - 2rem);
+    overflow-y: auto;
+  }
+}
+
+.prose .piscine-opening-quote {
+  font-size: 1.4em;
 }

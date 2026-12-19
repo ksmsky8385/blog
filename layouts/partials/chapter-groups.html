@@ -1,0 +1,13 @@
+{{ $category := . }}
+{{ $chapters := $category.Params.chapters }}
+{{ $posts := $category.RegularPages.ByDate.Reverse }}
+{{ $other := complement (where $posts "Params.chapter" "in" $chapters) $posts }}
+{{ if $other }}{{ $chapters = $chapters | append "기타" }}{{ end }}
+
+{{ $groups := slice }}
+{{ range $chapters }}
+  {{ $items := where $posts "Params.chapter" . }}
+  {{ if eq . "기타" }}{{ $items = $other }}{{ end }}
+  {{ $groups = $groups | append (dict "title" . "posts" $items) }}
+{{ end }}
+{{ return $groups }}

@@ -13,16 +13,90 @@ email = "ksmsky8385@naver.com"
 category = "categories"
 
 [[menus.main]]
-name = "42경산"
+name = "42 Gyeongsan"
 pageRef = "/categories/42gyeongsan"
 weight = 10
 
 [[menus.main]]
-name = "리눅스"
+name = "Linux"
 pageRef = "/categories/linux"
 weight = 20
 
 [[menus.main]]
-name = "개인 프로젝트"
+name = "Personal Projects"
 pageRef = "/categories/personal-projects"
 weight = 30
+
+[permalinks.page]
+posts = "/posts/:slugorcontentbasename/"
+
+[[cascade]]
+categories = ["42gyeongsan"]
+chapter = "과제 회고"
+[cascade.target]
+path = "/posts/42gyeongsan/reviews/**"
+kind = "page"
+
+[[cascade]]
+categories = ["42gyeongsan"]
+chapter = "42 활동"
+[cascade.target]
+path = "/posts/42gyeongsan/activities/**"
+kind = "page"
+
+[[cascade]]
+categories = ["42gyeongsan"]
+chapter = "42의 이모저모"
+[cascade.target]
+path = "/posts/42gyeongsan/stories/**"
+kind = "page"
+
+[[cascade]]
+categories = ["linux"]
+chapter = "셸과 명령어"
+[cascade.target]
+path = "/posts/linux/shell/**"
+kind = "page"
+
+[[cascade]]
+categories = ["linux"]
+chapter = "개발 환경"
+[cascade.target]
+path = "/posts/linux/environment/**"
+kind = "page"
+
+[[cascade]]
+categories = ["linux"]
+chapter = "문제 해결"
+[cascade.target]
+path = "/posts/linux/troubleshooting/**"
+kind = "page"
+
+[[cascade]]
+categories = ["personal-projects"]
+chapter = "프로젝트 소개"
+[cascade.target]
+path = "/posts/personal-projects/introductions/**"
+kind = "page"
+
+[[cascade]]
+categories = ["personal-projects"]
+chapter = "개발 기록"
+[cascade.target]
+path = "/posts/personal-projects/development/**"
+kind = "page"
+
+[[cascade]]
+categories = ["personal-projects"]
+chapter = "배포와 운영"
+[cascade.target]
+path = "/posts/personal-projects/deployment/**"
+kind = "page"
+
+[[module.mounts]]
+source = "static"
+target = "static"
+
+[[module.mounts]]
+source = "content/resource"
+target = "static/resource"

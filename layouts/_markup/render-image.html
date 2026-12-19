@@ -1,0 +1,10 @@
+{{- $destination := .Destination -}}
+{{- if not (urls.Parse $destination).IsAbs -}}
+  {{- with .Page.File -}}
+    {{- $path := path.Join .Dir $destination -}}
+    {{- if strings.HasPrefix $path "resource/" -}}
+      {{- $destination = relURL $path -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+<img src="{{ $destination | safeURL }}" alt="{{ .PlainText }}"{{ with .Title }} title="{{ . }}"{{ end }}>

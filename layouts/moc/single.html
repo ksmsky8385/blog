@@ -1,0 +1,12 @@
+{{ define "main" }}
+  {{ $category := site.GetPage (printf "/categories/%s" .File.ContentBaseName) }}
+  <article>
+    <header class="page-heading">
+      <a class="back-link" href="{{ $category.RelPermalink }}">← {{ $category.Title }}</a>
+      <h1>{{ .Title }}</h1>
+      {{ $category.Content }}
+    </header>
+    <div class="prose">{{ .Content }}</div>
+    {{ partial "chapters.html" (dict "category" $category "overview" true) }}
+  </article>
+{{ end }}

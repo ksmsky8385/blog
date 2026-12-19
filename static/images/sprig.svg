@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 400" fill="#32845c" stroke="#317b54">
+  <defs>
+    <g id="blade">
+      <path d="M0 0Q-47-34 0-108Q42-44 0 0Z" fill-opacity=".64"/>
+      <path d="M0 0Q-5-56 0-98M-2-28L-16-52M-2-46L13-69" fill="none"/>
+    </g>
+  </defs>
+  <path d="M-5 406Q108 242 51 92" stroke-width="2" fill="none"/>
+  <use href="#blade" transform="translate(54 103) rotate(-16)"/>
+  <use href="#blade" transform="translate(68 163) rotate(34)"/>
+  <use href="#blade" transform="translate(68 196) rotate(-48) scale(1.1)"/>
+  <use href="#blade" transform="translate(63 245) rotate(56) scale(1.24)"/>
+  <use href="#blade" transform="translate(45 303) rotate(-35) scale(1.1)"/>
+  <use href="#blade" transform="translate(23 347) rotate(64) scale(1.3)"/>
+</svg>

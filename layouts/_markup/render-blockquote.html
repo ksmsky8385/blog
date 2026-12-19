@@ -1,0 +1,3 @@
+<blockquote{{ if and (eq .Page.RelPermalink (relURL "posts/la-piscine/")) (eq (plainify .Text | strings.TrimSpace) "“자, 이제 시작하시면 되십니다.”") }} class="piscine-opening-quote"{{ end }}>
+  {{ .Text }}
+</blockquote>

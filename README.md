@@ -17,24 +17,31 @@ Obsidian 볼트인 `content/`에서 터미널을 열었다면 `hugo server --sou
 
 ## 글 작성
 
-1. `content/posts/`에 Markdown 파일을 만듭니다. [시범 글](content/posts/blog-smoke-test.md)을 참고할 수 있습니다.
-2. 파일 상단에 제목, 작성 시각, 초안 여부, 카테고리를 지정합니다.
-3. 초안으로 미리 본 다음 공개할 때 `draft = false`로 바꿉니다.
+1. `content/posts/` 아래에서 대단원 폴더를 골라 Markdown 파일을 만듭니다. [라피신 글](content/posts/42gyeongsan/reviews/la-piscine.md)을 참고하세요.
+2. 제목, 작성 시각, 초안 여부를 입력합니다. Hugo가 폴더 경로에 따라 카테고리와 대단원을 지정하므로 `categories`와 `chapter`는 생략합니다.
+3. 초안을 미리 본 다음 공개할 때 `draft = false`로 바꿉니다.
 
 ```toml
 +++
 title = "터미널 설정 기록"
 date = 2026-12-13T00:00:00+09:00
 draft = true
-categories = ["linux"]
 +++
 ```
 
-| 카테고리 | 글에 넣을 값 |
-| --- | --- |
-| 42경산 | `42gyeongsan` |
-| 리눅스 | `linux` |
-| 개인 프로젝트 | `personal-projects` |
+| 카테고리 | 대단원 | `content/posts/` 아래 경로 |
+| --- | --- | --- |
+| 42경산 | 과제 회고 | `42gyeongsan/reviews/` |
+| 42경산 | 42 활동 | `42gyeongsan/activities/` |
+| 42경산 | 42의 이모저모 | `42gyeongsan/stories/` |
+| 리눅스 | 셸과 명령어 | `linux/shell/` |
+| 리눅스 | 개발 환경 | `linux/environment/` |
+| 리눅스 | 문제 해결 | `linux/troubleshooting/` |
+| 개인 프로젝트 | 프로젝트 소개 | `personal-projects/introductions/` |
+| 개인 프로젝트 | 개발 기록 | `personal-projects/development/` |
+| 개인 프로젝트 | 배포와 운영 | `personal-projects/deployment/` |
+
+글 주소는 기본적으로 `/posts/파일명/`입니다. 폴더를 옮겨도 주소는 유지됩니다. 서로 다른 폴더에서 파일명이 겹치면 글 상단에 고유한 `slug`를 지정하세요.
 
 Obsidian에서는 `content/`를 보관함으로 열면 글과 카테고리 소개를 함께 편집할 수 있습니다. 사이드바의 이름, GitHub 주소, 이메일은 [hugo.toml](hugo.toml)의 `[params.profile]`에서 수정합니다. 프로필 사진은 `static/images/profile.jpg`에 있습니다.
 
